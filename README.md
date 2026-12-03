@@ -50,4 +50,5 @@ Push the project folder to a public GitHub repository, import that repository in
 | Delete | `deleteDoc()` for deleting an owned post |
 
 ## Important
-The Firebase config file in this repository contains placeholders. Add your own Firebase web configuration before running the application. Firebase web config is not a substitute for Security Rules; keep the published rules in place.
+
+This application uses the Firebase web configuration for the CampusFind project. Keep Firestore Security Rules published and correctly configured. Never commit Firebase Admin SDK service-account keys or other server-side secrets to the public repository.

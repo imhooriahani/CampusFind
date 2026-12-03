@@ -5,10 +5,10 @@
 //  (Keep the line "export const firebaseConfig = { ... };")
 // =====================================================================
 export const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+   apiKey: "AIzaSyA8hMSovanmHzDaAErss0mpDOwsDy3xOyw",
+  authDomain: "campusfind-4134d.firebaseapp.com",
+  projectId: "campusfind-4134d",
+  storageBucket: "campusfind-4134d.firebasestorage.app",
+  messagingSenderId: "436514559217",
+  appId: "1:436514559217:web:0fc1caa6a58a4362614550"
 };

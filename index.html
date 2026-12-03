@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFind | Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo">⌕</span><span class="brand-name">Campus<span>Find</span><small>LOST & FOUND COMMUNITY</small></span></a>
+  <div class="top-right"><span id="authBadge" class="badge">Not signed in</span><button id="btnSignOut" class="btn small ghost hidden">Sign out</button></div>
+</header>
+<div id="configWarning" class="warning hidden">Firebase is not configured. Open <b>firebase-config.js</b> and add your Firebase web app configuration.</div>
+<section class="banner" id="top"><div class="banner-inner"><span class="eyebrow">YOUR CAMPUS. YOUR COMMUNITY.</span><h1>Lost something?<br><em>Let's find it.</em></h1><p>A simple place for students to report lost belongings and return found items to their owners.</p><div class="banner-points"><span>✓ Text-only posts</span><span>✓ Student community</span><span>✓ Real-time updates</span></div></div><div class="banner-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card"><span class="art-icon">🎒</span><b>CampusFind</b><small>Lost today · Found tomorrow</small></div><span class="float-icon f1">🔑</span><span class="float-icon f2">📚</span><span class="float-icon f3">👛</span></div></section>
+<main class="container">
+  <div id="message" class="message hidden" role="status"></div>
+  <section id="authSection" class="card auth"><div class="auth-side"><span class="eyebrow">WELCOME TO CAMPUSFIND</span><h2>Bring lost things<br>back home.</h2><p>Sign in to post an item, connect with other students and help make campus life a little easier.</p><ul><li>🔎 Report lost belongings</li><li>🎁 Share items you've found</li><li>✓ Track your post until resolved</li></ul></div><div class="auth-form"><h2>Get started</h2><p class="muted">Use your email and password to continue.</p><label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"><div class="row"><button id="btnSignIn" class="btn">Sign in</button><button id="btnSignUp" class="btn outline">Create account</button></div></div></section>
+  <section id="appSection" class="hidden">
+    <section class="stats-grid">
+      <div class="stat-card"><span class="stat-icon blue">▤</span><div><strong id="totalCount">0</strong><span>Total posts</span></div></div>
+      <div class="stat-card"><span class="stat-icon red">⌕</span><div><strong id="lostCount">0</strong><span>Lost items</span></div></div>
+      <div class="stat-card"><span class="stat-icon green">✓</span><div><strong id="foundCount">0</strong><span>Found items</span></div></div>
+      <div class="stat-card"><span class="stat-icon gray">✓</span><div><strong id="resolvedCount">0</strong><span>Resolved</span></div></div>
+    </section>
+    <section class="card post-card"><div class="section-heading"><div><span class="eyebrow">MAKE A REPORT</span><h2>Post an item</h2><p class="muted">Share clear details so the right person can find it.</p></div><span class="heading-icon">✎</span></div>
+      <div class="form-grid">
+        <div><label for="itemType">Post type *</label><select id="itemType"><option value="lost">🔴 Lost item</option><option value="found">🟢 Found item</option></select></div>
+        <div><label for="itemCategory">Category *</label><select id="itemCategory"><option value="Documents">Documents</option><option value="Electronics">Electronics</option><option value="Accessories">Accessories</option><option value="Books & Notes">Books & Notes</option><option value="Clothing">Clothing</option><option value="Keys & Cards">Keys & Cards</option><option value="Other">Other</option></select></div>
+        <div class="full"><label for="itemTitle">Item name *</label><input id="itemTitle" maxlength="100" placeholder="e.g. Black wallet, student ID card"></div>
+        <div class="full"><label for="itemDesc">Description</label><textarea id="itemDesc" maxlength="500" rows="3" placeholder="Add colour, brand, identifying details or any useful information..."></textarea><small class="field-hint">Maximum 500 characters</small></div>
+        <div><label for="itemLocation">Campus location *</label><input id="itemLocation" maxlength="100" placeholder="e.g. Main Library"></div>
+        <div><label for="itemDate">Date lost / found *</label><input id="itemDate" type="date"></div>
+        <div class="full"><label for="itemContact">Contact details *</label><input id="itemContact" maxlength="100" placeholder="Email or phone number"></div>
+      </div><button id="btnPost" class="btn wide">＋ Publish post</button><p class="privacy-note">🔒 Your contact details will be visible to signed-in campus users.</p>
+    </section>
+    <section class="card list-card"><div class="section-heading list-title"><div><span class="eyebrow">CAMPUS COMMUNITY BOARD</span><h2>Browse posts <span id="countLabel" class="count">0 items</span></h2><p class="muted">Find what you're looking for or help someone recover an item.</p></div></div>
+      <div class="search-row"><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search item, description or location..."></div><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="open">Open only</option><option value="resolved">Resolved</option></select><select id="myPostsFilter" aria-label="Choose posts"><option value="all">Everyone's posts</option><option value="mine">My posts only</option></select></div>
+      <div class="filter-row"><div class="filters"><button class="filter active" data-filter="all">All posts</button><button class="filter" data-filter="lost">🔴 Lost</button><button class="filter" data-filter="found">🟢 Found</button></div><label class="check"><input type="checkbox" id="hideResolved"> Hide resolved</label></div>
+      <div id="itemList" class="item-list"></div>
+    </section>
+  </section>
+</main>
+<footer class="footer">CampusFind <span>·</span> Helping campus belongings find their way home.</footer>
+<div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="modal-panel"><div class="modal-head"><div><span class="eyebrow">UPDATE YOUR REPORT</span><h2 id="editTitle">Edit post</h2></div><button id="closeEdit" class="close-btn" aria-label="Close">×</button></div><input id="editId" type="hidden"><label for="editType">Post type</label><select id="editType"><option value="lost">Lost</option><option value="found">Found</option></select><label for="editCategory">Category</label><select id="editCategory"><option>Documents</option><option>Electronics</option><option>Accessories</option><option>Books & Notes</option><option>Clothing</option><option>Keys & Cards</option><option>Other</option></select><label for="editTitleInput">Item name</label><input id="editTitleInput" maxlength="100"><label for="editDesc">Description</label><textarea id="editDesc" maxlength="500" rows="3"></textarea><label for="editLocation">Location</label><input id="editLocation" maxlength="100"><label for="editDate">Date lost / found</label><input id="editDate" type="date"><label for="editContact">Contact</label><input id="editContact" maxlength="100"><div class="row modal-actions"><button id="cancelEdit" class="btn outline">Cancel</button><button id="saveEdit" class="btn">Save changes</button></div></div></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function validCore(data) {
+      return data.type in ['lost', 'found']
+        && data.status in ['open', 'resolved']
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 100
+        && data.description is string && data.description.size() <= 500
+        && data.location is string && data.location.size() > 0 && data.location.size() <= 100
+        && data.contact is string && data.contact.size() > 0 && data.contact.size() <= 100;
+    }
+    function validNewFields(data) {
+      return data.category in ['Documents', 'Electronics', 'Accessories', 'Books & Notes', 'Clothing', 'Keys & Cards', 'Other']
+        && data.itemDate is string && data.itemDate.size() == 10;
+    }
+    match /items/{itemId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'open'
+        && validCore(request.resource.data)
+        && validNewFields(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.ownerName == resource.data.ownerName
+        && validCore(request.resource.data)
+        && (validNewFields(request.resource.data)
+            || (!('category' in resource.data) && !('itemDate' in resource.data)
+                && !('category' in request.resource.data) && !('itemDate' in request.resource.data)));
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
